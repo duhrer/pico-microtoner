@@ -100,7 +100,7 @@ you can use `openocd` to deploy binaries. With this method, you deploy the
 
 ## Trying it Out
 
-## Pick a Smart-enough Sound-producing Element
+### Pick a Smart-enough Sound-producing Element
 
 You'll need something on your computer that produces sound, it needs to support
 pitchbend. You'll also need to know how far (how many semitones) it bends in
@@ -120,27 +120,27 @@ that support it, and some vintage stuff from the 90s works as well. If you have
 a multitimbral unit and want to try that mode, you'll need to change the
 configuration (see below).
 
-## Change the Configuration
+### Change the Configuration
 
 If your sound-producing unit is different than the assumed defaults (see above),
 or if you want to use a different number of notes per octave, you'll need to
 change the default "state" in `pico-microtoner.c`, rebuild, and reinstall (see
 above).  I am working on adding the ability to configure this in real time.
 
-### Configure Your Pitchbend Range
+#### Configure Your Pitchbend Range
 
 This is set to 2 semitones by default, update this if your sound-producing
 element bends by a different amount. Pease note that your sound-producing
 element must support bending by at least semitone to use this code.
 
-### Configure the "Middle Input Note"
+#### Configure the "Middle Input Note"
 
 Changing the number of keys in an octave requires a fixed point around which you
 can "scale" on both sides of the equation.  On the input side, we scale around
 middle C (MIDI note 60) by default. Changing this may reduce the range of
 reachable inputs notes.
 
-### Configure the "Middle Output Note"
+#### Configure the "Middle Output Note"
 
 The second fixed point in scaling octave tunings is on the output side. By
 default, we scale the output around middle C (MIDI note 60), so that the input
@@ -149,12 +149,12 @@ tunings that will only output a fraction of the overall range, you can safely
 change this to play in the part of the range you want. For macrotonal tunings,
 changing this will reduce the range of reachable output notes.
 
-### Configure The "Timbrality"
+#### Configure The "Timbrality"
 
 This project supports multitimbral and monotimbral operation (see above),
 monotimbral is the default.
 
-### Change the Number of Notes Per Octave
+#### Change the Number of Notes Per Octave
 
 This project is named a "microtoner" after the original project, but supports
 both "microtonality" (more than 12 notes in an octave) and "macrotonality" (less
@@ -212,14 +212,14 @@ Similarly, the output range of notes shrinks when using microtonal tunings.  At
 be output in a range that is a twelfth of the full range of notes in the MIDI
 standard.
 
-## Hook up a MIDI Controller (Host Mode)
+### Hook up a MIDI Controller (Host Mode)
 
 If you have a compatible dual-USB unit, you should be able to connect a MIDI
 controller to your "host" port, and it should power on. Any notes you play on
 the MIDI controller will be translated to use the microtonal strategy, and sent
 to the USB MIDI output.
 
-## Hook Up a MIDI Controller (Client Mode)
+### Hook Up a MIDI Controller (Client Mode)
 
 If you don't have a "host" port on your unit, you'll need to connect things on
 the "client" side, i.e. using code running on your computer. First, you need to
@@ -229,7 +229,7 @@ You'll also need to configure software like
 controller to the microcontroller.  Its MIDI input should show up as "Pico
 Microtoner".
 
-## Play Something
+### Play Something
 
 If you've made it through all the above, play notes on your controller and
 listen to what happens.
